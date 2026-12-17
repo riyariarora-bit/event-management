@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8f8f6" />
+  <title>Gather — Event Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Gather home"><span class="brand-icon">g.</span><span>gather</span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="navigation" aria-label="Main navigation">
+        <a class="nav-link active" href="#events"><span class="nav-icon">▦</span> Events <span class="nav-count" id="navEventCount">0</span></a>
+        <a class="nav-link" href="#overview"><span class="nav-icon">◷</span> Overview</a>
+        <a class="nav-link" href="#attendees"><span class="nav-icon">♙</span> Attendees</a>
+        <a class="nav-link" href="#settings"><span class="nav-icon">⚙</span> Settings</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-spark">✳</span><strong>Need a hand?</strong><p>Our team is here to help you host your best event yet.</p><a href="mailto:hello@gather.example">Get in touch <span>↗</span></a></div>
+        <div class="profile"><div class="avatar">JD</div><div class="profile-copy"><strong>Jamie Davis</strong><span>Event organizer</span></div><button class="more-button" aria-label="Profile options">···</button></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="events">
+      <header class="topbar">
+        <div class="breadcrumbs">Workspace <span>/</span> <strong>Events</strong></div>
+        <div class="topbar-actions"><span class="today-label" id="todayLabel"></span><button class="icon-button notification-button" aria-label="Notifications">♧<i></i></button><div class="avatar avatar-small">JD</div></div>
+      </header>
+
+      <div class="page-content">
+        <section class="page-heading">
+          <div><div class="eyebrow"><span class="live-dot"></span> YOUR EVENT WORKSPACE</div><h1>Events</h1><p>Bring people together. Make something memorable.</p></div>
+          <button class="primary-button" id="createEventButton"><span>＋</span> Create event</button>
+        </section>
+
+        <section class="welcome-banner" aria-label="Welcome">
+          <div class="banner-copy"><span class="banner-eyebrow">YOUR NEXT GREAT GATHERING</span><h2>Make room for<br>something <em>special.</em></h2><p>Big ideas start with getting people in the same room.</p><button class="banner-button" id="bannerCreateButton">Plan an event <span>↗</span></button></div>
+          <div class="banner-art" aria-hidden="true"><div class="art-sun"></div><div class="art-circle circle-one"></div><div class="art-circle circle-two"></div><div class="art-line"></div><span class="art-spark spark-one">✳</span><span class="art-spark spark-two">✦</span><span class="art-note">good things<br>happen here</span></div>
+          <div class="banner-index">01 <span>/ 03</span></div>
+        </section>
+
+        <section class="stats-grid" aria-label="Event summary">
+          <article class="stat-card"><div class="stat-top"><span class="stat-label">UPCOMING EVENTS</span><span class="stat-icon purple">▦</span></div><div class="stat-value" id="upcomingCount">0</div><div class="stat-note"><span class="stat-accent">On the calendar</span> this month</div></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-label">TOTAL ATTENDEES</span><span class="stat-icon orange">♙</span></div><div class="stat-value" id="attendeeCount">0</div><div class="stat-note"><span class="stat-accent orange-text">Across all events</span> so far</div></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-label">SEATS AVAILABLE</span><span class="stat-icon green">↗</span></div><div class="stat-value" id="seatsCount">0</div><div class="stat-note"><span class="stat-accent green-text">Room to grow</span> at your events</div></article>
+        </section>
+
+        <section class="events-section" aria-label="Your events">
+          <div class="events-heading"><div><h2>Your events <span class="heading-count" id="headingCount">0</span></h2><p>Keep an eye on what's coming up.</p></div><button class="text-button" id="clearFiltersButton">Clear filters <span>↗</span></button></div>
+          <div class="event-controls">
+            <div class="filter-tabs" role="group" aria-label="Filter events by category">
+              <button class="filter-tab active" data-category="All">All events <span id="allTabCount">0</span></button>
+              <button class="filter-tab" data-category="Conference">Conference</button>
+              <button class="filter-tab" data-category="Workshop">Workshop</button>
+              <button class="filter-tab" data-category="Social">Social</button>
+              <button class="filter-tab" data-category="Music">Music</button>
+            </div>
+            <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search events" aria-label="Search events"></label>
+          </div>
+          <div class="events-grid" id="eventsGrid" aria-live="polite"></div>
+          <div class="empty-state" id="emptyState" hidden><div class="empty-icon">✳</div><h3>No events found</h3><p>Try another search or create something new.</p><button class="primary-button" id="emptyCreateButton">＋ Create an event</button></div>
+        </section>
+        <footer class="footer"><span>Made for moments that matter.</span><span>GATHER <i>©</i> 2026</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="event-dialog" id="eventDialog" aria-labelledby="dialogTitle">
+    <form id="eventForm">
+      <div class="dialog-heading"><div><span class="eyebrow">MAKE IT HAPPEN</span><h2 id="dialogTitle">Create an event</h2></div><button class="dialog-close" type="button" id="closeDialogButton" aria-label="Close dialog">×</button></div>
+      <input type="hidden" id="eventId">
+      <label class="form-field">Event name<input id="eventTitle" name="title" type="text" maxlength="70" placeholder="e.g. Creative mornings" required></label>
+      <div class="form-row"><label class="form-field">Date<input id="eventDate" name="date" type="date" required></label><label class="form-field">Category<select id="eventCategory" name="category" required><option>Conference</option><option>Workshop</option><option>Social</option><option>Music</option></select></label></div>
+      <label class="form-field">Location<input id="eventLocation" name="location" type="text" maxlength="100" placeholder="Venue or online" required></label>
+      <div class="form-row"><label class="form-field">Capacity<input id="eventCapacity" name="capacity" type="number" min="1" max="100000" required></label><label class="form-field">Attendees<input id="eventAttendees" name="attendees" type="number" min="0" max="100000" required></label></div>
+      <label class="form-field">A little about it <span class="optional">(optional)</span><textarea id="eventDescription" name="description" rows="3" maxlength="220" placeholder="What are you planning?"></textarea></label>
+      <div class="dialog-actions"><button type="button" class="secondary-button" id="cancelDialogButton">Cancel</button><button type="submit" class="primary-button" id="saveEventButton">Create event <span>↗</span></button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
